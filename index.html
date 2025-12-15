@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holly Horror 2.0</title>
+
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+    }
+
+    header {
+      padding: 1.2rem;
+      text-align: center;
+      background: #111;
+      border-bottom: 1px solid #222;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3; 
+      object-fit: cover;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      width: auto;
+      max-width: 100%;
+      max-height: 80vh;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .lightbox-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: none;
+      background: #1e88e5;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn.secondary {
+      background: #444;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.1rem;
+      }
+
+      .gallery {
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+            <img src="BG removed logo.png"   width="250" heigth="40" alt="logo">
+  </div>
+</header>
+
+<section class="gallery">
+  <img src="event photo/6W8A1109.jpg" data-full="event photo/6W8A1109.jpg"/>
+  <img src="event photo/6W8A1111.jpg" data-full="event photo/6W8A1111.jpg"/>
+  <img src="event photo/6W8A1113.jpg" data-full="event photo/6W8A1113.jpg"/>
+  <img src="event photo/6W8A1118.jpg" data-full="event photo/6W8A1118.jpg"/>
+  <img src="event photo/6W8A1121.jpg" data-full="event photo/6W8A1121.jpg"/>
+  <img src="event photo/6W8A1122.jpg" data-full="event photo/6W8A1122.jpg"/>
+  <img src="event photo/6W8A1124.jpg" data-full="event photo/6W8A1124.jpg"/>
+  <img src="event photo/6W8A1135.jpg" data-full="event photo/6W8A1135.jpg"/>
+  <img src="event photo/6W8A1137.jpg" data-full="event photo/6W8A1137.jpg"/>
+  <img src="event photo/6W8A1139.jpg" data-full="event photo/6W8A1139.jpg"/>
+  <img src="event photo/6W8A1157.jpg" data-full="event photo/6W8A1157.jpg"/>
+  <img src="event photo/6W8A1161.jpg" data-full="event photo/6W8A1161.jpg"/>
+  <img src="event photo/6W8A1171.jpg" data-full="event photo/6W8A1171.jpg"/>
+  <img src="event photo/6W8A1181.jpg" data-full="event photo/6W8A1181.jpg"/>
+  <img src="event photo/6W8A1215.jpg" data-full="event photo/6W8A1215.jpg"/>
+  <img src="event photo/6W8A1219.jpg" data-full="event photo/6W8A1219.jpg"/>
+  <img src="event photo/6W8A1234.jpg" data-full="event photo/6W8A1234.jpg"/>
+  <img src="event photo/6W8A1263.jpg" data-full="event photo/6W8A1263.jpg"/>
+  <img src="event photo/6W8A1266.jpg" data-full="event photo/6W8A1266.jpg"/>
+  <img src="event photo/6W8A1269.jpg" data-full="event photo/6W8A1269.jpg"/>
+  <img src="event photo/IMG_0142.jpg" data-full="event photo/IMG_0142.jpg"/>
+  <img src="event photo/IMG_0145.jpg" data-full="event photo/IMG_0145.jpg"/>
+  <img src="event photo/IMG_0146.jpg" data-full="event photo/IMG_0146.jpg"/>
+  <img src="event photo/IMG_0151.jpg" data-full="event photo/IMG_0151.jpg"/>
+  <img src="event photo/IMG_0152.jpg" data-full="event photo/IMG_0152.jpg"/>
+  <img src="event photo/IMG_0153.jpg" data-full="event photo/IMG_0153.jpg"/>
+  <img src="event photo/IMG_0154.jpg" data-full="event photo/IMG_0154.jpg"/>
+  <img src="event photo/IMG_0155.jpg" data-full="event photo/IMG_0155.jpg"/>
+  <img src="event photo/IMG_0156.jpg" data-full="event photo/IMG_0156.jpg"/>
+  <img src="event photo/IMG_0157.jpg" data-full="event photo/IMG_0157.jpg"/>
+  <img src="event photo/IMG_0158.jpg" data-full="event photo/IMG_0158.jpg"/>
+  <img src="event photo/IMG_0159.jpg" data-full="event photo/IMG_0159.jpg"/>
+  <img src="event photo/IMG_0160.jpg" data-full="event photo/IMG_0160.jpg"/>
+  <img src="event photo/IMG_0161.jpg" data-full="event photo/IMG_0161.jpg"/>
+  <img src="event photo/IMG_0171-Enhanced-NR.jpg" data-full="event photo/IMG_0171-Enhanced-NR.jpg"/>
+  <img src="event photo/IMG_0186.jpg" data-full="event photo/IMG_0186.jpg"/>
+  <img src="event photo/IMG_0191.jpg" data-full="event photo/IMG_0191.jpg"/>
+  <img src="event photo/IMG_0192.jpg" data-full="event photo/IMG_0192.jpg"/>
+  <img src="event photo/IMG_0193.jpg" data-full="event photo/IMG_0193.jpg"/>
+  <img src="event photo/IMG_0196.jpg" data-full="event photo/IMG_0196.jpg"/>
+  <img src="event photo/IMG_0200.jpg" data-full="event photo/IMG_0200.jpg"/>
+  <img src="event photo/IMG_0201.jpg" data-full="event photo/IMG_0201.jpg"/>
+  <img src="event photo/IMG_0203.jpg" data-full="event photo/IMG_0203.jpg"/>
+  <img src="event photo/IMG_0204.jpg" data-full="event photo/IMG_0204.jpg"/>
+  <img src="event photo/IMG_0209.jpg" data-full="event photo/IMG_0209.jpg"/>
+  <img src="event photo/IMG_0214.jpg" data-full="event photo/IMG_0214.jpg"/>
+  <img src="event photo/IMG_0215.jpg" data-full="event photo/IMG_0215.jpg"/>
+  <img src="event photo/IMG_0216.jpg" data-full="event photo/IMG_0216.jpg"/>
+  <img src="event photo/IMG_0225.jpg" data-full="event photo/IMG_0225.jpg"/>
+  <img src="event photo/IMG_0227.jpg" data-full="event photo/IMG_0227.jpg"/>
+  <img src="event photo/IMG_0228.jpg" data-full="event photo/IMG_0228.jpg"/>
+  <img src="event photo/IMG_0231.jpg" data-full="event photo/IMG_0231.jpg"/>
+  <img src="event photo/IMG_0233.jpg" data-full="event photo/IMG_0233.jpg"/>
+  <img src="event photo/IMG_0236.jpg" data-full="event photo/IMG_0236.jpg"/>
+  <img src="event photo/IMG_0239.jpg" data-full="event photo/IMG_0239.jpg"/>
+  <img src="event photo/IMG_0240.jpg" data-full="event photo/IMG_0240.jpg"/>
+  <img src="event photo/IMG_0241.jpg" data-full="event photo/IMG_0241.jpg"/>
+  <img src="event photo/IMG_0243.jpg" data-full="event photo/IMG_0243.jpg"/>
+  <img src="event photo/IMG_0245.jpg" data-full="event photo/IMG_0245.jpg"/>
+  <img src="event photo/IMG_0248.jpg" data-full="event photo/IMG_0248.jpg"/>
+  <img src="event photo/IMG_0250.jpg" data-full="event photo/IMG_0250.jpg"/>
+  <img src="event photo/IMG_0251.jpg" data-full="event photo/IMG_0251.jpg"/>
+  <img src="event photo/IMG_0254.jpg" data-full="event photo/IMG_0254.jpg"/>
+  <img src="event photo/IMG_0256.jpg" data-full="event photo/IMG_0256.jpg"/>
+  <img src="event photo/IMG_0257.jpg" data-full="event photo/IMG_0257.jpg"/>
+  <img src="event photo/IMG_0261.jpg" data-full="event photo/IMG_0261.jpg"/>
+  <img src="event photo/IMG_0262.jpg" data-full="event photo/IMG_0262.jpg"/>
+  <img src="event photo/IMG_0281.jpg" data-full="event photo/IMG_0281.jpg"/>
+  <img src="event photo/IMG_0284.jpg" data-full="event photo/IMG_0284.jpg"/>
+  <img src="event photo/IMG_0286.jpg" data-full="event photo/IMG_0286.jpg"/>
+  <img src="event photo/IMG_0288.jpg" data-full="event photo/IMG_0288.jpg"/>
+  <img src="event photo/IMG_0292.jpg" data-full="event photo/IMG_0292.jpg"/>
+  <img src="event photo/IMG_0296.jpg" data-full="event photo/IMG_0296.jpg"/>
+  <img src="event photo/IMG_0300-Enhanced-NR.jpg" data-full="event photo/IMG_0300-Enhanced-NR.jpg"/>
+  <img src="event photo/IMG_0302.jpg" data-full="event photo/IMG_0302.jpg"/>
+  <img src="event photo/IMG_0304.jpg" data-full="event photo/IMG_0304.jpg"/>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="Full View" />
+
+    <div class="lightbox-actions">
+      <a id="downloadBtn" class="btn" href="#" download>Download Full Resolution</a>
+      <button class="btn secondary" onclick="closeLightbox()">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © Holly Horror 2.0 2025
+</footer>
+
+<script>
+  const galleryImages = document.querySelectorAll('.gallery img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  galleryImages.forEach(img => {
+    img.addEventListener('click', () => {
+      const fullRes = img.getAttribute('data-full');
+      lightboxImg.src = fullRes;
+      downloadBtn.href = fullRes;
+      downloadBtn.setAttribute('download', fullRes.split('/').pop());
+      lightbox.classList.add('active');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightboxImg.src = '';
+  }
+
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+</script>
+
+</body>
+</html>
